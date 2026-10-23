@@ -263,8 +263,9 @@ const server = http.createServer(async (req, res) => {
     if (url === '/api/leetify') {
       const sid = (new URLSearchParams(req.url.split('?')[1] || '').get('steamid') || '').trim();
       const steamId = /^\d{17}$/.test(sid) ? sid : null;   // SteamID64 valide, sinon défaut serveur
+      const data = await getLeetify(steamId);
       res.writeHead(200);
-      return res.end(JSON.stringify(await getLeetify(steamId)));
+      return res.end(JSON.stringify(data));
     }
     if (url === '/api/faceit') {
       // endpoint ouvert (données publiques par pseudo) — plus de clé pour ne rien embarquer dans l'extension
@@ -294,12 +295,14 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(401);
         return res.end('{"error":"unauthorized"}');
       }
+      const data = url === '/api/sites' ? await getSites() : await getHomelab();
       res.writeHead(200);
-      return res.end(JSON.stringify(url === '/api/sites' ? await getSites() : await getHomelab()));
+      return res.end(JSON.stringify(data));
     }
     res.writeHead(404);
     res.end('{"error":"not found"}');
   } catch (e) {
+    if (res.headersSent) return res.end();  // ne jamais faire tomber le processus
     res.writeHead(500);
     res.end(JSON.stringify({ error: e.message }));
   }
