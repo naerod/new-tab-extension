@@ -72,7 +72,7 @@ function fmtDate(iso, l) {
 }
 
 const CSS = `
-:host{display:block;color:var(--nrd-fg,#e8e8e8);font-family:var(--nrd-font,"Google Sans Flex",system-ui,sans-serif)}
+:host{display:block;color:var(--nrd-fg,#e8e8e8);font-family:var(--nrd-font,"Google Sans",system-ui,sans-serif)}
 *{box-sizing:border-box}
 .wrap{max-width:var(--nrd-cl-max,760px);margin:0 auto;padding:0 16px}
 h1{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:1.8rem;line-height:1.2}
